@@ -32,7 +32,7 @@ try {
   const offlinePage = await offline.newPage();
   await offlinePage.goto(new URL('manifest.webmanifest', base).href);
   await offlinePage.evaluate(async () => {
-    for (const name of ['taipei-crash-map-v99', 'portfolio-v99', 'unrelated-cache', 'taipei-friendly-food-map-vendor', 'taipei-friendly-food-map-v11', 'taipei-friendly-food-map-v12']) {
+    for (const name of ['taipei-crash-map-v99', 'portfolio-v99', 'unrelated-cache', 'taipei-friendly-food-map-vendor', 'taipei-friendly-food-map-v11', 'taipei-friendly-food-map-v12', 'taipei-friendly-food-map-v13']) {
       const cache = await caches.open(name);
       await cache.put(new Request(new URL('cache-sentinel', location.href)), new Response(`retained:${name}`));
     }
@@ -58,9 +58,10 @@ try {
   });
   assert.ok(!retained.keys.includes('taipei-friendly-food-map-v11'));
   assert.ok(!retained.keys.includes('taipei-friendly-food-map-v12'));
+  assert.ok(!retained.keys.includes('taipei-friendly-food-map-v13'));
   for (const item of retained.values) assert.equal(item.body, `retained:${item.name}`);
   console.log(JSON.stringify({ check: 'actual worker preserves foreign cache payloads and removes only own legacy caches', retained, result: 'pass' }));
-  const cached = await offlinePage.evaluate(async () => (await caches.open('taipei-friendly-food-map-v13')).keys().then(keys => keys.map(key => key.url)));
+  const cached = await offlinePage.evaluate(async () => (await caches.open('taipei-friendly-food-map-v14')).keys().then(keys => keys.map(key => key.url)));
   assert.ok(cached.some(url => /FoodTraceabilityModule-.*\.js$/.test(url)));
   assert.ok(cached.some(url => /TemporaryVendorMarketsModule-.*\.js$/.test(url)));
   await offline.setOffline(true);

@@ -11,7 +11,7 @@ for (const item of acquisition) {
   if (hash(bytes) !== item.sha256 || bytes.length !== item.byteLength) throw new Error(`Evidence integrity failure: ${item.file}`);
 }
 for (const sourceId of ['failed','grading','registry']) {
-  const html=await readFile(`${base}/evidence/${sourceId}-catalogue.html`,'utf8');
+  const html=await readFile(`${base}/evidence/${sourceId}-catalogue.html.txt`,'utf8');
   const published=[...new Set([...html.matchAll(/resource\.download\?rid=([a-z0-9-]+)/g)].map(m=>m[1]))].sort();
   const acquired=acquisition.filter((i:any)=>i.file.endsWith('.csv') && (i.id===sourceId || i.id.startsWith(`${sourceId}-`))).map((i:any)=>i.url.split('rid=')[1]).sort();
   if (JSON.stringify(published)!==JSON.stringify(acquired)) throw new Error(`Incomplete catalogue resource inventory: ${sourceId}`);
@@ -76,7 +76,7 @@ const validation={failed:{sampleCount:failed.length,distinctPublishedSampleRows:
 Object.assign(validation.failed,{publishedRowCount:failed.length,duplicatePublishedRows:failed.length-validation.failed.distinctPublishedSampleRows,validatedUniqueSampleCount:null,sampleCountMeaning:'Published sample rows, not independently validated unique samples'});
 const limitations=['Failed-only published sample rows do not provide a comparable total-inspection denominator; no citywide failure rate is calculated.','No official unique sample, inspection-event or batch identifiers are published. Event groups are documentary candidates, never validated inspection counts.','Passing-list absence is not failure. No assessment dates or failed grading universe are published.','Historical retained project JSON lacks historical original CSV bytes and retrieval timestamps. Its hash is not an original-source-byte hash.','Catalogue coverage and update dates describe publication metadata; actual failed sample dates must be read separately.','Company registration, food-business registration, trade names, addresses, physical establishments and sampled products remain distinct. Matching is not evidence of current safety.','Mode C current food-safety risk or hazard ranking remains unavailable.'];
 const generatedAt=acquisition.map((i:any)=>i.retrievedAt).sort().at(-1);
-const catalogueEvidence=acquisition.filter((i:any)=>i.file.endsWith('.html')).map((i:any)=>({...i,sourceId:i.id.replace('-catalogue',''),path:`evidence/${i.file}`,origin:'official-catalogue-html',originalBytesAvailable:true}));
+const catalogueEvidence=acquisition.filter((i:any)=>i.file.endsWith('.html.txt')).map((i:any)=>({...i,sourceId:i.id.replace('-catalogue',''),path:`evidence/${i.file}`,origin:'official-catalogue-html',originalBytesAvailable:true}));
 const catalogueTemporalCoverage={failed:{rawStart:'2022-03-26',rawEnd:'2026-07-14',actualSamplingRange:validation.failed.eventDateRange},grading:{rawStart:'2025-12-19',rawEnd:'2026-07-15',actualAssessmentRange:null},registry:{rawStart:null,rawEnd:null,actualOperatingRange:null}};
 const snapshotBody={schemaVersion:1,generatedAt,sourceEditions,catalogueEvidence,catalogueTemporalCoverage,sources:Object.keys(official).map(id=>({id,title:titles[id],catalogueUrl:urls[id],unit:id==='failed'?'published noncompliant sample row':id==='grading'?'published passing grading establishment row':'registered business row',fieldDefinitions:fields[id]})),records,validation,sourceComparisons,limitations};
 const snapshot={snapshotId:`policy-11-${hash(JSON.stringify(snapshotBody))}`,...snapshotBody};

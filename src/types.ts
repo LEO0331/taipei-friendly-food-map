@@ -241,7 +241,6 @@ export type GreenStoreDirectoryRecord = {
   roadName?: string;
   storeNumber?: string;
   storeNumberNormalized?: string;
-  contactPerson?: string;
   phone?: string;
   phoneNormalized?: string;
   extension?: string;
@@ -252,17 +251,6 @@ export type GreenStoreDirectoryRecord = {
   greenStoreType?: string;
   greenStoreTypeNormalized?: string;
   googleMapsQuery: string;
-  rawSource: {
-    sourceSequenceNumber?: string;
-    storeName?: string;
-    address?: string;
-    storeNumber?: string;
-    contactPerson?: string;
-    phone?: string;
-    extension?: string;
-    mobile?: string;
-    greenStoreType?: string;
-  };
   source: string;
   sourceAgency: string;
 };

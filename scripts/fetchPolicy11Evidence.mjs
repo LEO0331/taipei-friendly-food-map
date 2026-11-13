@@ -13,7 +13,7 @@ const catalogues = [['failed', '09a917a0-0fb5-47e1-957c-5f1268fba517'], ['gradin
 await mkdir(root, { recursive: true });
 try { await readFile(`${root}/acquisition.json`); throw new Error('Evidence exists. Use a separate edition directory for a new acquisition; never overwrite retained evidence.'); } catch (error) { if (error.code !== 'ENOENT') throw error; }
 const acquisition = [];
-for (const [id, url, extension] of [...resources.map(([id,rid]) => [id,`https://data.taipei/api/frontstage/tpeod/dataset/resource.download?rid=${rid}`,'csv']), ...catalogues.map(([id,uuid]) => [`${id}-catalogue`,`https://data.taipei/dataset/detail?id=${uuid}`,'html'])]) {
+for (const [id, url, extension] of [...resources.map(([id,rid]) => [id,`https://data.taipei/api/frontstage/tpeod/dataset/resource.download?rid=${rid}`,'csv']), ...catalogues.map(([id,uuid]) => [`${id}-catalogue`,`https://data.taipei/dataset/detail?id=${uuid}`,'html.txt'])]) {
   const response = await fetch(url);
   if (!response.ok) throw new Error(`${url}: ${response.status}`);
   const bytes = Buffer.from(await response.arrayBuffer());

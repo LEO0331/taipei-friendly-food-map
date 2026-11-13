@@ -1,7 +1,9 @@
-const CACHE_NAME = 'taipei-friendly-food-map-v13';
+const CACHE_NAME = 'taipei-friendly-food-map-v14';
 const OWN_CACHE_NAME = /^taipei-friendly-food-map-v\d+$/;
 const BASE_PATH = new URL(self.registration.scope).pathname;
 const withBase = (path) => `${BASE_PATH}${path}`;
+const matchCached = (request, options) =>
+  caches.open(CACHE_NAME).then((cache) => cache.match(request, options));
 // The production build fills this list so deferred tabs also work offline.
 const BUILD_ASSETS = [];
 const APP_SHELL = [
@@ -63,8 +65,8 @@ self.addEventListener('fetch', (event) => {
           return response;
         })
         .catch(async () => {
-          const cached = await caches.match(event.request);
-          return cached ?? caches.match(withBase('index.html'));
+          const cached = await matchCached(event.request);
+          return cached ?? matchCached(withBase('index.html'));
         }),
     );
     return;
@@ -79,7 +81,7 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         })
-        .catch(() => caches.match(event.request)),
+        .catch(() => matchCached(event.request)),
     );
     return;
   }
@@ -87,7 +89,7 @@ self.addEventListener('fetch', (event) => {
     BUILD_ASSETS.some(path => requestUrl.pathname === withBase(path));
   event.respondWith(
     // Compiled files are immutable; server CORS Vary headers do not change their bytes.
-    caches.match(event.request, { ignoreVary: isBuildAsset }).then((cached) => {
+    matchCached(event.request, { ignoreVary: isBuildAsset }).then((cached) => {
       if (cached) return cached;
       return fetch(event.request).then((response) => {
         if (response.ok && requestUrl.origin === self.location.origin) {

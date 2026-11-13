@@ -1,5 +1,5 @@
 {
-  "snapshotId": "policy-11-1916319270a865f57805f618267c58be38e7b2f39b8ef6af2f8dfd0ac40ecefd",
+  "snapshotId": "policy-11-e40ea1639831916e6d29e244a7ef3fe3bcfaee78e74d9cb8d97aefd3526ba953",
   "schemaVersion": 1,
   "generatedAt": "2026-10-24T02:40:52.637Z",
   "sourceEditions": [
@@ -200,7 +200,7 @@
     {
       "id": "failed-catalogue",
       "url": "https://data.taipei/dataset/detail?id=09a917a0-0fb5-47e1-957c-5f1268fba517",
-      "file": "failed-catalogue.html",
+      "file": "failed-catalogue.html.txt",
       "retrievedAt": "2026-10-24T02:40:52.246Z",
       "byteLength": 89251,
       "sha256": "0670e98c5f5dc886017f362e42a6789bb2f27ad1f9797dcbb3b11528a58ad2b3",
@@ -208,14 +208,14 @@
       "httpLastModified": null,
       "httpDate": "Sat, 24 Oct 2026 02:40:50 GMT",
       "sourceId": "failed",
-      "path": "evidence/failed-catalogue.html",
+      "path": "evidence/failed-catalogue.html.txt",
       "origin": "official-catalogue-html",
       "originalBytesAvailable": true
     },
     {
       "id": "grading-catalogue",
       "url": "https://data.taipei/dataset/detail?id=59579c19-a561-4564-8c0f-545bfb32c0f6",
-      "file": "grading-catalogue.html",
+      "file": "grading-catalogue.html.txt",
       "retrievedAt": "2026-10-24T02:40:52.445Z",
       "byteLength": 83989,
       "sha256": "b5883a9a35830b975d8f6258bba1f77615d0e041fd4ebdeab3526cbbaac7a8c5",
@@ -223,14 +223,14 @@
       "httpLastModified": null,
       "httpDate": "Sat, 24 Oct 2026 02:40:51 GMT",
       "sourceId": "grading",
-      "path": "evidence/grading-catalogue.html",
+      "path": "evidence/grading-catalogue.html.txt",
       "origin": "official-catalogue-html",
       "originalBytesAvailable": true
     },
     {
       "id": "registry-catalogue",
       "url": "https://data.taipei/dataset/detail?id=178abc4e-fe32-4fc9-af3a-7baf1c15082c",
-      "file": "registry-catalogue.html",
+      "file": "registry-catalogue.html.txt",
       "retrievedAt": "2026-10-24T02:40:52.637Z",
       "byteLength": 83932,
       "sha256": "c13648ce79f63cd99960af86da94cf453a492cfa9378d4cee7790eeffba01f6b",
@@ -238,7 +238,7 @@
       "httpLastModified": null,
       "httpDate": "Sat, 24 Oct 2026 02:40:51 GMT",
       "sourceId": "registry",
-      "path": "evidence/registry-catalogue.html",
+      "path": "evidence/registry-catalogue.html.txt",
       "origin": "official-catalogue-html",
       "originalBytesAvailable": true
     }

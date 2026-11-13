@@ -1,5 +1,12 @@
 # Session Progress Log
 
+## Security audit remediation — 2026-11-13
+
+- Updated main from `e0a5957`. Policy 11 catalogue captures are served as plain text with original bytes and hashes. The build rejects disallowed file types in published Policy 11 data. The new snapshot reproduces 22,645 records.
+- Updated the build toolchain to Vite 8.3.8 and Rolldown 1.2.19. Pinned workflow actions to verified commit SHAs, disabled checkout credential persistence, and limited Pages write and OIDC permissions to the deploy job.
+- Applied shared formula neutralization to four lazy CSV exports. Removed unused contact names and raw fields from 1,640 published Green Store rows. Remaining fields are identical, and the directory JSON shrank by 643,544 bytes. The v14 worker drops prior app caches on activation and reads only its own cache.
+- Pages-path `init.ps1` (build and 28 tests), lint, Policy 11 reproduction, `npm audit` (zero), notice verification, and `git diff --check` passed. Chromium verified two initial JavaScript requests, ten deferred dashboards, seven offline tabs, cache isolation, the product selection regression, and eleven Explorer scenarios. Initial JavaScript gzip grew from 130,345 to 130,393 bytes. Browser checks used controlled tile requests.
+
 ## Worker cache isolation and runtime distribution notices — 2026-11-03
 
 - Baseline: current main `62996406738c21ee34ee3841472eafc73848b8ac` includes merged PRs #6 and #7. Original checkout remains clean on its existing local main; corrections use isolated `codex/food-cache-notice-fixes`.

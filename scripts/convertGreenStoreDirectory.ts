@@ -60,7 +60,6 @@ const records: GreenStoreDirectoryRecord[] = rows.map((row) => {
     storeName: clean(row['綠色商店名稱']),
     address: clean(row['聯絡地址']),
     storeNumber: clean(row['商店編號']),
-    contactPerson: clean(row['聯絡人']),
     phone: clean(row['聯絡電話']),
     extension: clean(row['分機']),
     mobile: clean(row['手機號碼']),
@@ -97,7 +96,6 @@ const records: GreenStoreDirectoryRecord[] = rows.map((row) => {
     roadName: roadNameFromAddress(address),
     storeNumber: rawSource.storeNumber,
     storeNumberNormalized,
-    contactPerson: rawSource.contactPerson,
     phone: rawSource.phone,
     phoneNormalized,
     extension: rawSource.extension,
@@ -108,7 +106,6 @@ const records: GreenStoreDirectoryRecord[] = rows.map((row) => {
     greenStoreType: rawSource.greenStoreType,
     greenStoreTypeNormalized: normalizeStoreName(rawSource.greenStoreType),
     googleMapsQuery: [storeName, address].filter(Boolean).join(' '),
-    rawSource,
     source: SOURCE,
     sourceAgency: SOURCE_AGENCY,
   };

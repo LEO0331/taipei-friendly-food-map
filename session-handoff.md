@@ -1,5 +1,10 @@
 # Session Handoff
 
+## Current correction — 2026-11-13
+
+- Security audit remediation is based on main `e0a5957`. Catalogue capture bytes remain verifiable, and deployed copies are plain text. Vite and Rolldown are patched, CI uses pinned actions and deploy-only privileges, CSV downloads neutralize formula-like text, and the v14 worker replaces cached Green Store records with the minimized version.
+- Reproduce with `npm.cmd ci`, `powershell -ExecutionPolicy Bypass -File ./init.ps1`, `npm.cmd run lint`, `npm.cmd run policy11:verify`, `npm.cmd audit`, and `git diff --check`. For Chromium, run the three browser scripts listed below against the matching Pages-base preview. All passed locally. Initial JavaScript still uses two requests. Live tile latency was outside the deterministic checks.
+
 ## Current correction — 2026-11-03
 
 - Branch: `codex/food-cache-notice-fixes`, worktree `D:/Practice/audit-worktrees/food-cache-notice-fixes`, based on current main `62996406738c21ee34ee3841472eafc73848b8ac`.

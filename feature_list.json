@@ -1,6 +1,14 @@
 {
   "features": [
     {
+      "id": "fix-security-audit",
+      "name": "Remediate application and deployment security audit findings",
+      "description": "Publish inert catalogue captures, patch Vite, protect CSV exports, restrict CI privileges, minimize Green Store data, and isolate offline cache reads.",
+      "dependencies": ["fix-worker-cache-and-notices"],
+      "status": "completed",
+      "evidence": "2026-11-13: Pages build, 28 tests, lint, Policy 11 reproduction (22,645 rows), npm audit, Chromium map and offline checks, and diff check passed. Initial map JavaScript remains two requests with 48 additional gzip bytes."
+    },
+    {
       "id": "fix-worker-cache-and-notices",
       "name": "Preserve other applications' caches and distribute runtime notices",
       "description": "Restrict worker activation cleanup to this application's numbered legacy caches; include exact locked runtime license texts, inventory and copied geometry notice in the online/offline build.",

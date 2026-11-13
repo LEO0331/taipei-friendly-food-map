@@ -29,6 +29,12 @@ test('offline reproduction rejects altered original bytes and altered generated 
     await writeFile(originalPath, Buffer.concat([original, Buffer.from('\n')]));
     await assert.rejects(run(), /Evidence integrity failure: failed-111.csv/);
     await writeFile(originalPath, original);
+    const cataloguePath = path.join(evidenceRoot, 'evidence/failed-catalogue.html.txt');
+    await assert.rejects(readFile(path.join(evidenceRoot, 'evidence/failed-catalogue.html')), { code: 'ENOENT' });
+    const catalogue = await readFile(cataloguePath);
+    await writeFile(cataloguePath, Buffer.concat([catalogue, Buffer.from('\n')]));
+    await assert.rejects(run(), /Evidence integrity failure: failed-catalogue\.html\.txt/);
+    await writeFile(cataloguePath, catalogue);
     const manifest = JSON.parse(await readFile(path.join(evidenceRoot, 'manifest.json'), 'utf8'));
     const snapshotPath = path.join(evidenceRoot, manifest.path);
     await writeFile(snapshotPath, (await readFile(snapshotPath, 'utf8')) + '\n');

@@ -1,4 +1,6 @@
 /** Documentary review only. No score in this module estimates food-safety risk. */
+import { csvCell } from './csv';
+
 export type Capacity = 5 | 10 | 'all';
 export type ReviewStrategy = 'evidence-first' | 'balanced';
 export type ReviewOptions = { capacity: Capacity; strategy: ReviewStrategy };
@@ -161,11 +163,6 @@ export function buildPolicy11Export(snapshot: Policy11Snapshot, options: ReviewO
 }
 export function policy11Json(snapshot: Policy11Snapshot, options: ReviewOptions): string {
   return JSON.stringify(buildPolicy11Export(snapshot, options), null, 2);
-}
-function csvCell(value: unknown): string {
-  let text = value == null ? '' : typeof value === 'object' ? JSON.stringify(value) : String(value);
-  if (/^[\s\u0000-\u001f]*[=+@-]/.test(text) || /^[\t\r\n]/.test(text)) text = `'${text}`;
-  return `"${text.replace(/"/g, '""')}"`;
 }
 export function policy11Csv(snapshot: Policy11Snapshot, options: ReviewOptions): string {
   const selection = selectReviewRecords(snapshot, options);
