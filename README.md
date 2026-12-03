@@ -20,6 +20,11 @@ Find nearby stores and food-related places using tags such as language support, 
 - [Failed Food Inspection Records](https://data.taipei/dataset/detail?id=09a917a0-0fb5-47e7-957c-5f1268fba517)
 - [Taipei Organic Farms](https://data.taipei/dataset/detail?id=32aea2da-14a7-47b6-a687-57e29c1ad4a7)
 - [Taipei Temporary Vendor Markets](https://data.taipei/dataset/detail?id=c013d9ec-a550-46bd-ac60-45f085930706)
+- [Monthly food supply and prices](https://data.taipei/dataset/detail?id=925ba4ba-9e3c-4ae9-98fc-95ddfe14ea90)
+- [Food hygiene inspection statistics](https://data.taipei/dataset/detail?id=c3ae074c-f65f-4f69-bf65-2c00a674e870)
+- [Hakka restaurant directory](https://data.taipei/dataset/detail?id=d01eb1c0-2097-42d0-ad16-7a164707c28f)
+- [Night-market friendly toilets](https://data.taipei/dataset/detail?id=7cef6d4e-f69f-47e7-a966-c8b9ccd7685b)
+- [Business registration counts by sector and district](https://data.taipei/dataset/detail?id=d32fe131-6965-47e3-9433-7352a2ff2681)
 
 The frontend does not call Taipei Open Data directly. Local scripts download and convert raw CSV files; the app reads generated static JSON from `public/data`.
 
@@ -34,6 +39,10 @@ The frontend does not call Taipei Open Data directly. Local scripts download and
 - Hygiene-grading data is an assessment-record module, not the restaurant-business registry. Addresses are for external map lookup only.
 - Failed-inspection records are historical records for particular inspections, samples, and batches; they are not a business blacklist or current-safety score.
 - Organic-farm contact addresses may not be public entrances. Temporary-vendor-market schedules are source-recorded, not real-time status.
+- Food supply shows citywide transaction volumes and average prices, not store prices. Missing observations stay distinct from reported zeros; zero volume and price do not mean free food.
+- Food hygiene inspection statistics describe inspection work and noncompliance among inspected cases, not the risk of all food or individual businesses. Historical categories and inspection methods may change.
+- Business registration statistics combine **accommodation and food services**. They are not restaurant counts or a list of operating venues. The city total is separate from district rows.
+- Hakka restaurants and night-market toilets are address-based directories without official coordinates. Map links search the source address. Opening hours, overnight schedules, rest days and actual operation need confirmation; no live open/closed status is inferred.
 
 Always verify actual operation, service availability, and facilities with the store, on site, or through official notices.
 
@@ -66,6 +75,15 @@ Key generated files:
 - `public/data/restaurant-hygiene-grading-records/{records,summary}.json`
 
 Raw files are stored under `data/raw/` and ignored by Git. Conversion validates expected fields, preserves source values, and handles applicable UTF-8-SIG, Big5, and CP950 input. Food-traceability details are chunked so the first page load only needs summary and index files.
+
+The five food-expansion modules use the following keys: `food-supply`, `food-hygiene-statistics`, `hakka-restaurants`, `night-market-toilets`, and `food-business-counts`. Refresh each module in order:
+
+```sh
+npm run data:fetch:food-supply
+npm run data:convert:food-supply
+```
+
+Substitute another key to refresh that module. Acquisition retains original CSV bytes and catalogue metadata in ignored `data/raw/food-expansion/`. Conversion publishes `public/data/food-expansion/<key>.json`, including source values, quality counts, official source/download links, source timestamp type, retrieval time, input SHA-256 and actual coverage. The modules load their data on demand and are precached for offline use. Local-file acquisition accepts `-- --local /path/to/file.csv`; unavailable source timestamps remain unknown rather than being replaced with the local acquisition time. Food supply's actual CSV coverage can be newer than its catalogue coverage; both are retained and displayed.
 
 ## Matching rules
 

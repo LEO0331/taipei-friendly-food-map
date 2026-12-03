@@ -11,6 +11,11 @@ export type TabKey =
   | 'failedInspections'
   | 'policy11'
   | 'agriculturalInspections'
+  | 'foodSupply'
+  | 'foodHygieneStatistics'
+  | 'foodBusinessCounts'
+  | 'hakkaRestaurants'
+  | 'nightMarketToilets'
   | 'organicFarms'
   | 'temporaryVendorMarkets'
   | 'supermarkets'
@@ -34,10 +39,15 @@ export const navigationTabs: readonly NavigationTab[] = [
   { key: 'failedInspections', label: 'failedFoodInspectionRecords', group: 'foodProducts' },
   { key: 'policy11', label: 'foodHygieneEvidence', group: 'foodProducts' },
   { key: 'agriculturalInspections', label: 'agriculturalProductInspections', group: 'foodProducts' },
+  { key: 'foodSupply', label: 'foodSupply', group: 'foodProducts' },
+  { key: 'foodHygieneStatistics', label: 'foodHygieneStatistics', group: 'foodProducts' },
+  { key: 'foodBusinessCounts', label: 'foodBusinessCounts', group: 'foodProducts' },
   { key: 'commercialDistricts', label: 'commercialDistricts', group: 'facilities' },
   { key: 'greenStores', label: 'greenStoreDirectory', group: 'facilities' },
   { key: 'organicFarms', label: 'organicFarms', group: 'facilities' },
   { key: 'temporaryVendorMarkets', label: 'temporaryVendorMarkets', group: 'facilities' },
   { key: 'supermarkets', label: 'supermarkets', group: 'facilities' },
+  { key: 'hakkaRestaurants', label: 'hakkaRestaurants', group: 'facilities' },
+  { key: 'nightMarketToilets', label: 'nightMarketToilets', group: 'facilities' },
   { key: 'notes', label: 'dataNotes', group: 'about' },
 ];

@@ -1,5 +1,15 @@
 # Session Handoff
 
+## Current delivery — 2026-12-03
+
+- feat-013 is complete locally: added food supply/prices, food hygiene statistics, Hakka restaurants, night-market toilets and combined accommodation/food-service registration counts. All 19 navigation destinations remain in the existing four groups. New data and component code load on selection; v15 precaches all five for offline use.
+- Source acquisition: December 3, 13:48–13:50 Asia/Taipei. Counts: 346 months through October 2026; 20 annual hygiene rows through 2025; 24 Hakka restaurants; 43 toilet records; 12 districts plus one city total for October 2026. Preserve source zeros, raw fields and original acquisition metadata. Do not interpret combined registration counts as restaurant totals or attach aggregate inspection figures to stores.
+- Start with powershell -ExecutionPolicy Bypass -File ./init.ps1, npm.cmd run policy11:verify, and git diff --check. Final build/tests pass (39 tests), source reproduction is exact, existing Policy 11 reproduces 22,645 unchanged records. Root/Pages focused browser and deferred/offline checks pass; existing Explorer/map-state regression and desktop/mobile visual checks pass.
+- Exact refresh and browser commands, source timestamps, quality observations and interpretation boundaries: doc/FOOD_DATASET_EXPANSION.md. Fetch one selected key, then run its matching converter. Files are public/data/food-expansion/<key>.json; original bytes/catalogue/acquisition are ignored under data/raw/food-expansion/<key>/. No changes to existing food source editions or other dashboards.
+- Delivery: user authorized commit and push to main on December 3. The existing push-to-main workflow runs the GitHub Pages build/deployment; deployment completion is not asserted here. Temporary verification screenshots are ignored under .playwright-cli/food-expansion. No required implementation remains.
+- Real device permissions, external map-provider availability, screen readers and non-Chromium engines remain outside the checks. Directory addresses are map searches only; hours are source strings, not live status.
+
+
 ## Current correction — 2026-11-13
 
 - Security audit remediation is based on main `e0a5957`. Catalogue capture bytes remain verifiable, and deployed copies are plain text. Vite and Rolldown are patched, CI uses pinned actions and deploy-only privileges, CSV downloads neutralize formula-like text, and the v14 worker replaces cached Green Store records with the minimized version.

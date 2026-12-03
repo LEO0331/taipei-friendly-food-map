@@ -7,7 +7,7 @@ test('actual worker activation removes only legacy food caches and retains every
   const handlers = {};
   const deleted = [];
   const keys = ['taipei-friendly-food-map-v1', 'taipei-friendly-food-map-v11', 'taipei-friendly-food-map-v12',
-    'taipei-friendly-food-map-v13', 'taipei-friendly-food-map-v14', 'taipei-friendly-food-map-vendor', 'taipei-crash-map-v5',
+    'taipei-friendly-food-map-v13', 'taipei-friendly-food-map-v14', 'taipei-friendly-food-map-v15', 'taipei-friendly-food-map-vendor', 'taipei-crash-map-v5',
     'taipei-safety-map-v3', 'portfolio-v4', 'unrelated-cache', ''];
   let claimed = false;
   runInNewContext(readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8'), {
@@ -21,7 +21,7 @@ test('actual worker activation removes only legacy food caches and retains every
   handlers.activate({ waitUntil: promise => { completion = promise; } });
   await completion;
   assert.deepEqual(deleted, ['taipei-friendly-food-map-v1', 'taipei-friendly-food-map-v11',
-    'taipei-friendly-food-map-v12', 'taipei-friendly-food-map-v13']);
+    'taipei-friendly-food-map-v12', 'taipei-friendly-food-map-v13', 'taipei-friendly-food-map-v14']);
   assert.equal(claimed, true);
 });
 
@@ -39,7 +39,7 @@ test('offline navigation and data only fall back to the food map cache', async (
     },
     caches: {
       open: async name => {
-        assert.equal(name, 'taipei-friendly-food-map-v14');
+        assert.equal(name, 'taipei-friendly-food-map-v15');
         return { match: async request => {
           requests.push(request.url ?? request);
           return request === '/taipei-friendly-food-map/index.html' ? 'cached shell' : undefined;

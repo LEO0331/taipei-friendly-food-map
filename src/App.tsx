@@ -22,6 +22,16 @@ import type {
   RestaurantBusiness,
   WaterRefillStore,
 } from './types';
+import type { FoodDatasetKey } from './data/foodDatasetTypes';
+
+const foodDatasetTabs: Partial<Record<TabKey, FoodDatasetKey>> = {
+  foodSupply: 'food-supply',
+  foodHygieneStatistics: 'food-hygiene-statistics',
+  foodBusinessCounts: 'food-business-counts',
+  hakkaRestaurants: 'hakka-restaurants',
+  nightMarketToilets: 'night-market-toilets',
+};
+const FoodDatasetModule = lazy(() => import('./components/FoodDatasetModule').then(module => ({ default: module.FoodDatasetModule })));
 
 const CommercialDistrictModule = lazy(() => import('./components/CommercialDistrictModule').then(module => ({ default: module.CommercialDistrictModule })));
 const GreenStoreDirectoryModule = lazy(() => import('./components/GreenStoreDirectoryModule').then(module => ({ default: module.GreenStoreDirectoryModule })));
@@ -60,6 +70,8 @@ export default function App() {
     FriendlyStore | WaterRefillStore | RestaurantBusiness | undefined
   >();
   const t = (key: TranslationKey) => translations[language][key];
+  const foodDatasetKey = foodDatasetTabs[activeTab];
+  const showSharedFilters = activeTab === 'map' || activeTab === 'directory' || activeTab === 'overview';
 
   useEffect(() => {
     loadFriendlyFoodData().then(setData);
@@ -201,8 +213,8 @@ export default function App() {
 
       <MainTabs activeTab={activeTab} t={t} onChange={setActiveTab} />
 
-      <section className={activeTab === 'policy11' || activeTab === 'notes' || activeTab === 'traceability' || activeTab === 'commercialDistricts' || activeTab === 'greenStores' || activeTab === 'hygieneGrading' || activeTab === 'failedInspections' || activeTab === 'agriculturalInspections' || activeTab === 'organicFarms' || activeTab === 'supermarkets' || activeTab === 'temporaryVendorMarkets' ? 'workspace full-width' : 'workspace'}>
-        {activeTab !== 'policy11' && activeTab !== 'notes' && activeTab !== 'traceability' && activeTab !== 'commercialDistricts' && activeTab !== 'greenStores' && activeTab !== 'hygieneGrading' && activeTab !== 'failedInspections' && activeTab !== 'agriculturalInspections' && activeTab !== 'organicFarms' && activeTab !== 'supermarkets' && activeTab !== 'temporaryVendorMarkets' && (
+      <section className={showSharedFilters ? 'workspace' : 'workspace full-width'}>
+        {showSharedFilters && (
           <aside className="controls">
             <button className="nearby-button" onClick={() => showNearby()}>
               {t('showNearbyFriendlyStores')}
@@ -257,6 +269,7 @@ export default function App() {
           {activeTab === 'organicFarms' && <OrganicFarmsModule summary={data.organicFarmSummary} language={language} />}
           {activeTab === 'supermarkets' && <SupermarketsModule language={language} />}
           {activeTab === 'temporaryVendorMarkets' && <TemporaryVendorMarketsModule language={language} />}
+          {foodDatasetKey && <FoodDatasetModule key={foodDatasetKey} datasetKey={foodDatasetKey} language={language} />}
           {activeTab === 'notes' && <DataNotes language={language} t={t} />}
           {activeTab === 'policy11' && (
             <Suspense fallback={<p role="status">{t('loading')}</p>}>

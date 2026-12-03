@@ -2,6 +2,11 @@ import type { Language } from '../types';
 
 export const translations = {
   zh: {
+    foodSupply: '食物供銷與價格',
+    foodHygieneStatistics: '食品衛生查驗統計',
+    foodBusinessCounts: '住宿及餐飲業登記家數',
+    hakkaRestaurants: '客家美食餐廳',
+    nightMarketToilets: '夜市友善廁所',
     civicExplorer: "城市資料探索",
     explorerEyebrow: "TAIPEI / CIVIC EXPLORER",
     explorerIntroduction: "從四個主題探索現有模組。圖形位置僅供導覽，不代表地理位置、資料關聯或店家評價。關閉後可繼續原本的瀏覽。",
@@ -175,6 +180,11 @@ export const translations = {
     commercialDistrictSearchPlaceholder: '搜尋商圈、行政區、捷運站、商圈類型或說明',
   },
   en: {
+    foodSupply: 'Food Supply & Prices',
+    foodHygieneStatistics: 'Food Hygiene Statistics',
+    foodBusinessCounts: 'Accommodation & Food Service Registrations',
+    hakkaRestaurants: 'Hakka Restaurants',
+    nightMarketToilets: 'Night-market Toilets',
     civicExplorer: "Civic Explorer",
     explorerEyebrow: "TAIPEI / MODULE ATLAS",
     explorerIntroduction: "Discover existing modules through four topics. Tile positions are for navigation only, not geography, data relationships or business ratings. Close to continue your current view.",

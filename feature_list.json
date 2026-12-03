@@ -1,6 +1,17 @@
 {
   "features": [
     {
+      "id": "feat-013",
+      "name": "Food statistics and destination dataset expansion",
+      "description": "Add monthly food supply/prices, annual food hygiene statistics, Hakka restaurants, night-market toilets, and combined accommodation/food-service registration counts, with reproducible acquisition, quality checks, bilingual lazy views and provenance.",
+      "dependencies": [
+        "feat-001",
+        "feat-006"
+      ],
+      "status": "completed",
+      "evidence": "2026-12-03: five official sources acquired and converted (346 monthly food supply rows, 20 annual hygiene rows, 24 Hakka restaurants, 43 night-market toilets, 12 districts plus city total). Exact raw-byte/hash-based reproduction, root/Pages builds, 39 tests, unchanged 22,645-record Policy 11 snapshot, nine focused browser groups at both paths, existing Explorer regression, deferred/offline/cache checks and visual QA pass. See doc/FOOD_DATASET_EXPANSION.md."
+    },
+    {
       "id": "fix-security-audit",
       "name": "Remediate application and deployment security audit findings",
       "description": "Publish inert catalogue captures, patch Vite, protect CSV exports, restrict CI privileges, minimize Green Store data, and isolate offline cache reads.",

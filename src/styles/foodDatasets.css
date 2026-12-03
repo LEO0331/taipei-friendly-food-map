@@ -1,0 +1,57 @@
+.food-dataset-module { display: grid; gap: 1.25rem; min-width: 0; font-size: 1rem; line-height: 1.6; }
+.food-dataset-module > * { min-width: 0; }
+.food-dataset-module h3 { margin: 0 0 .6rem; color: #173f46; font-size: 1.1rem; }
+.food-dataset-module button, .food-dataset-module select, .food-dataset-module input { font: inherit; }
+.food-dataset-module button { border: 1px solid #c2d6d5; border-radius: .6rem; padding: .6rem .9rem; background: #fff; color: #174f50; cursor: pointer; font-weight: 650; }
+.food-dataset-module button:hover:not(:disabled) { background: #eaf5f3; }
+.food-dataset-module button:disabled { opacity: .5; cursor: default; }
+.food-dataset-module :focus-visible { outline: 3px solid #167d86; outline-offset: 3px; }
+.food-dataset-notice { margin: 0; padding: .9rem 1rem; background: #edf6f5; border-left: 4px solid #267d79; border-radius: .4rem; }
+.food-dataset-filters { display: flex; align-items: end; flex-wrap: wrap; gap: 1rem; padding: 1rem; border: 1px solid #dbe6e4; border-radius: .8rem; background: #fff; }
+.food-dataset-filters label { display: grid; gap: .35rem; flex: 1 1 10rem; min-width: 0; font-weight: 650; }
+.food-dataset-filters input, .food-dataset-filters select { width: 100%; min-width: 0; min-height: 2.8rem; padding: .55rem .7rem; border: 1px solid #b7cccb; border-radius: .45rem; background: #fff; color: #173f46; }
+.food-dataset-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.food-dataset-summary .summary-tile { min-width: 0; }
+.food-dataset-summary .summary-tile strong { display: block; overflow-wrap: anywhere; }
+.food-dataset-summary .summary-tile small { display: block; margin-top: .3rem; font-size: .875rem; }
+.food-dataset-summary .summary-tile .food-dataset-coverage { font-size: 1.25rem; line-height: 1.5; }
+.food-dataset-trend, .food-dataset-comparison, .food-dataset-records, .food-dataset-provenance { margin: 0; padding: 1.25rem; border: 1px solid #dbe6e4; border-radius: .8rem; background: #fff; min-width: 0; }
+.food-dataset-trend figcaption { font-weight: 700; color: #173f46; }
+.food-dataset-trend svg { display: block; width: 100%; height: auto; min-height: 11rem; overflow: visible; }
+.food-dataset-trend text { fill: #4a6468; font-family: inherit; font-size: 13px; }
+.food-dataset-trend p { margin: .25rem 0 0; color: #526b6f; font-size: .875rem; }
+.food-dataset-axis { stroke: #d0dddd; stroke-width: 1; }
+.food-dataset-line { fill: none; stroke: #137d7b; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.food-dataset-point { fill: #137d7b; }
+.food-dataset-bar-row { display: grid; grid-template-columns: 4rem minmax(0, 1fr) 5rem; gap: .8rem; align-items: center; margin: .65rem 0; }
+.food-dataset-bar-row > div { background: #edf3f3; border-radius: .3rem; height: .8rem; }
+.food-dataset-bar-row i { display: block; background: #167f7b; border-radius: .3rem; height: 100%; }
+.food-dataset-bar-row strong { text-align: right; font-size: .95rem; }
+.food-dataset-section-heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.food-dataset-section-heading h3 { margin: 0; }
+.food-dataset-table-wrap { width: 100%; max-width: 100%; overflow-x: auto; border: 1px solid #dce7e5; border-radius: .5rem; }
+.food-dataset-table { width: 100%; border-collapse: collapse; font-size: .925rem; text-align: left; }
+.food-dataset-table caption { text-align: left; padding: .7rem .8rem; color: #49686b; font-size: .875rem; }
+.food-dataset-table th, .food-dataset-table td { padding: .8rem; border-bottom: 1px solid #e3ebea; min-width: 8rem; max-width: 25rem; vertical-align: top; overflow-wrap: anywhere; }
+.food-dataset-table th { color: #254f53; background: #eef6f4; font-weight: 700; }
+.food-dataset-table tr:last-child td { border-bottom: 0; }
+.food-dataset-table a, .food-dataset-provenance a { color: #096f77; text-underline-offset: .2rem; }
+.food-dataset-total td { font-weight: 750; background: #f0f7f6; }
+.food-dataset-pagination { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .7rem; margin-top: 1rem; }
+.food-dataset-pagination span { font-size: .875rem; color: #456369; }
+.food-dataset-provenance dl { display: grid; gap: .5rem; margin: .7rem 0; }
+.food-dataset-provenance dl > div { display: grid; grid-template-columns: minmax(9rem, .6fr) minmax(0, 1fr); gap: .7rem; }
+.food-dataset-provenance dt { color: #526d70; }
+.food-dataset-provenance dd { margin: 0; overflow-wrap: anywhere; }
+.food-dataset-provenance details { padding: .7rem 1rem; border: 1px solid #dce7e5; border-radius: .5rem; }
+.food-dataset-provenance summary { cursor: pointer; font-weight: 650; }
+.food-dataset-provenance li { margin-bottom: .4rem; }
+@media (max-width: 680px) {
+  .food-dataset-summary { grid-template-columns: 1fr; }
+  .food-dataset-filters { padding: .8rem; gap: .8rem; }
+  .food-dataset-filters label { flex-basis: 100%; }
+  .food-dataset-trend, .food-dataset-comparison, .food-dataset-records, .food-dataset-provenance { padding: .9rem; }
+  .food-dataset-provenance dl > div { grid-template-columns: 1fr; gap: 0; }
+  .food-dataset-provenance dd { margin-bottom: .4rem; }
+  .food-dataset-bar-row { grid-template-columns: 3.5rem minmax(0, 1fr) 4rem; gap: .5rem; }
+}

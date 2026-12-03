@@ -1,4 +1,4 @@
-const CACHE_NAME = 'taipei-friendly-food-map-v14';
+const CACHE_NAME = 'taipei-friendly-food-map-v15';
 const OWN_CACHE_NAME = /^taipei-friendly-food-map-v\d+$/;
 const BASE_PATH = new URL(self.registration.scope).pathname;
 const withBase = (path) => `${BASE_PATH}${path}`;
@@ -35,6 +35,11 @@ const APP_SHELL = [
   withBase('data/organic-farms/summary.json'),
   withBase('data/temporary-vendor-markets/records.json'),
   withBase('data/temporary-vendor-markets/summary.json'),
+  withBase('data/food-expansion/food-supply.json'),
+  withBase('data/food-expansion/food-hygiene-statistics.json'),
+  withBase('data/food-expansion/hakka-restaurants.json'),
+  withBase('data/food-expansion/night-market-toilets.json'),
+  withBase('data/food-expansion/food-business-counts.json'),
 ];
 
 self.addEventListener('install', (event) => {

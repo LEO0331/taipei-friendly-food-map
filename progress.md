@@ -1,5 +1,15 @@
 # Session Progress Log
 
+## Food statistics and destination expansion — 2026-12-03
+
+- Completed feat-013: three statistical views (food supply/prices, food hygiene inspection work, combined accommodation/food-service registrations) and two directories (Hakka restaurants, night-market toilets), using the existing four navigation groups and a lazy shared component. No new dependencies or existing-dataset refresh.
+- Downloaded official editions on December 3, 13:48–13:50 Taipei time; matching fetch then convert commands executed per dataset. Imported 346 months (1998-01–2026-10), 20 years (2006–2025), 24 Hakka entries, 43 toilet entries, and 12 districts plus city total for October 2026. Original bytes/catalogues remain under ignored data/raw/food-expansion; published bundles retain raw cells, hashes, source/update/acquisition/coverage provenance. The live food-supply catalogue now records November 16 and October coverage, correcting the earlier cached search result.
+- All five published bundles reproduce byte for byte from retained raw bytes and metadata. Malformed/missing/duplicate/invalid-period/inconsistent counts are zero; 32 food commodity-period pairs with zero volume+price are retained with explicit interpretation notes. Business dates are catalogue-derived, totals separate, and accommodation remains in the label. No inferred coordinates, live opening status or store-level safety conclusions. CSV exports retain source fields and reporting-period/provenance context and neutralize formulas.
+- Verification: baseline init.ps1 build/28 tests; final root and Pages builds, 39 tests, Policy 11 unchanged 22,645-record reproduction and diff check. Nine focused Chromium scenario groups pass at root and Pages, including five datasets/both languages, filters, pagination, CSV, 390/320px widths, 503 retry, stale requests and actual offline install/reload. Existing Explorer regression passes all 19 destinations; deferred/offline checks preserve foreign caches and reach all five unvisited new views. Four desktop/mobile screenshots visually inspected. Initial map JavaScript remains two requests.
+- Verification initially needed an elevated local preview because sandbox loopback was unreachable; restarted preview resolved the infrastructure timeout. Catalogue URL query ordering and React HTML-escaped ampersands in a test were corrected. Bounded review added hygiene subset bounds and explicit local-file acquisition provenance.
+- Details, source dates and exact restart/refresh/browser commands: doc/FOOD_DATASET_EXPANSION.md. User subsequently authorized commit and push to main; the existing Pages workflow is triggered by that push, with deployment completion unverified here. Existing Policy 11 evidence and old generated datasets remain unchanged. Limits: real device permissions, other engines/screen readers and external map-provider availability are not certified.
+
+
 ## Security audit remediation — 2026-11-13
 
 - Updated main from `e0a5957`. Policy 11 catalogue captures are served as plain text with original bytes and hashes. The build rejects disallowed file types in published Policy 11 data. The new snapshot reproduces 22,645 records.
@@ -39,8 +49,8 @@
 
 ## Current State
 
-**Last Updated:** 2026-11-03
-**Active Feature:** fix-worker-cache-and-notices — cache isolation and distribution notices (verification complete; commit/push delivery)
+**Last Updated:** 2026-12-03
+**Active Feature:** feat-013 — food dataset expansion (completed; commit/push delivery; see doc/FOOD_DATASET_EXPANSION.md)
 
 ## What's Done
 
@@ -100,7 +110,7 @@
 
 ## Notes for Next Session
 
-Run `powershell -ExecutionPolicy Bypass -File .\init.ps1`, then continue only the active feature in `feature_list.json` unless the user changes priority.
+Run `powershell -ExecutionPolicy Bypass -File .\init.ps1`, `npm.cmd run policy11:verify`, and `git diff --check`. Feature feat-013 is complete locally; review the diff and `doc/FOOD_DATASET_EXPANSION.md` before any requested delivery. Do not refresh source editions automatically.
 
 ## Policy 11 — 2026-10-24
 

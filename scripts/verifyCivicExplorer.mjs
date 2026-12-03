@@ -9,12 +9,12 @@ import { resolve } from 'node:path';
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const root = fileURLToPath(new URL('../', import.meta.url));
-const output = resolve(root, 'doc/civic-explorer');
+const output = process.env.CIVIC_OUTPUT_DIR ? resolve(process.env.CIVIC_OUTPUT_DIR) : resolve(root, 'doc/civic-explorer');
 mkdirSync(output, { recursive: true });
 const base = process.env.CIVIC_BASE_URL || 'http://127.0.0.1:4173';
 const results = [], errors = [], network = {};
 const browser = await chromium.launch({ headless: true });
-const ids = ['map','directory','overview','traceability','hygieneGrading','failedInspections','policy11','agriculturalInspections','commercialDistricts','greenStores','organicFarms','temporaryVendorMarkets','supermarkets','notes'];
+const ids = ['map','directory','overview','traceability','hygieneGrading','failedInspections','policy11','agriculturalInspections','foodSupply','foodHygieneStatistics','foodBusinessCounts','commercialDistricts','greenStores','organicFarms','temporaryVendorMarkets','supermarkets','hakkaRestaurants','nightMarketToilets','notes'];
 const groups = ['Explore Taipei','Food & Products','Stores & Facilities','About the Data'];
 const tile = '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="#e7eee5"/><path d="M0 128H256M128 0V256" stroke="#cbd7ca"/><text x="12" y="24" fill="#53675b" font-size="12">Map tile placeholder</text></svg>';
 async function setup(options = {}) {
@@ -60,7 +60,7 @@ try {
     assert.ok(requests.length>=2); assert.ok(requests.every(u=>/\/assets\/CivicExplorer-.*\.(js|css)$/.test(u)));
     assert.equal(await page.evaluate(()=>window.__geoCalls),0);
     assert.equal(await page.locator('.civic-hub').count(),4);
-    assert.equal(await page.locator('[data-civic-tab]').count(),14);
+    assert.equal(await page.locator('[data-civic-tab]').count(),19);
     assert.deepEqual(await page.locator('[data-civic-tab]').evaluateAll(es=>es.map(e=>e.dataset.civicTab)), ids);
     await page.screenshot({path:resolve(output,'explorer-desktop-zh.png')});
   });
@@ -92,17 +92,17 @@ try {
     await page.getByRole('button',{name:'Show all',exact:true}).click();
     assert.equal(await search.evaluate(e=>e===document.activeElement),true);
     await page.locator('.civic-hub').nth(1).focus(); await page.keyboard.press('Enter');
-    assert.equal(await page.locator('[data-civic-tab]').count(),5);
+    assert.equal(await page.locator('[data-civic-tab]').count(),8);
     assert.equal(await page.locator('.civic-result-header h3').evaluate(e=>e===document.activeElement),true);
     assert.equal(await page.locator('.civic-result-header h3').innerText(),'Food & Products');
     await page.getByRole('button',{name:'Show all',exact:true}).click();
     await page.getByRole('button',{name:'List mode',exact:true}).click();
-    assert.equal(await page.locator('.civic-hub').count(),0); assert.equal(await page.locator('[data-civic-tab]').count(),14);
+    assert.equal(await page.locator('.civic-hub').count(),0); assert.equal(await page.locator('[data-civic-tab]').count(),19);
     await page.screenshot({path:resolve(output,'explorer-list-en.png')});
     await page.getByRole('button',{name:'List mode',exact:true}).click();
     await page.screenshot({path:resolve(output,'explorer-desktop-en.png')}); await close(page);
   });
-  await check('all 14 module links use existing activeTab navigation and preserve existing source paths',async()=>{
+  await check('all 19 module links use existing activeTab navigation and preserve existing source paths',async()=>{
     for (const id of ids) {
       await open(page); const link=page.locator(`[data-civic-tab="${id}"]`); const label=await link.innerText();
       await link.click();
@@ -199,7 +199,7 @@ try {
   assert.deepEqual(unexpected,[]); results.push({name:'no unexpected browser errors',result:'pass'});
   const assets=readdirSync(resolve(root,'dist/assets')).map(name=>{const b=readFileSync(resolve(root,'dist/assets',name));return {name,bytes:b.length,gzip:gzipSync(b).length};});
   if (existsSync(resolve(output,'browser-failure.json'))) unlinkSync(resolve(output,'browser-failure.json'));
-  const baseline=JSON.parse(readFileSync(resolve(output,'baseline.json'),'utf8'));
+  const baseline=JSON.parse(readFileSync(resolve(root,'doc/civic-explorer/baseline.json'),'utf8'));
   const assetDelta=(prefix,ext)=>{const before=baseline.assets.find(a=>a.name.startsWith(prefix)&&a.name.endsWith(ext));const after=assets.find(a=>a.name.startsWith(prefix)&&a.name.endsWith(ext));return {before,after,deltaBytes:after.bytes-before.bytes,deltaGzip:after.gzip-before.gzip};};
   writeFileSync(resolve(output,'browser-results.json'),JSON.stringify({status:'pass',checks:results,network,expectedChunkFailureErrors:errors,assets,deltas:{mainJS:assetDelta('index-','.js'),mainCSS:assetDelta('index-','.css')},environment:{browser:'bundled Playwright Chromium',serviceWorker:'blocked for deterministic request assertions',tiles:'external images replaced with labelled neutral SVG; actual app records/markers retained',geolocation:'deterministic stub; no operating-system permission requested'},limitations:['No pre-existing browser suite is configured. This script adds focused production-browser checks.','Keyboard/DOM accessibility assertions and visual review; no automated WCAG scanner or screen-reader session.','External tile-provider availability and real device geolocation are outside this deterministic run.']},null,2)+'\n');
 } catch(error) {

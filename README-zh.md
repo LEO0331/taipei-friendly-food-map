@@ -20,6 +20,11 @@
 - [臺北市衛生局食品抽驗不合格清冊](https://data.taipei/dataset/detail?id=09a917a0-0fb5-47e7-957c-5f1268fba517)
 - [臺北市有機農場](https://data.taipei/dataset/detail?id=32aea2da-14a7-47b6-a687-57e29c1ad4a7)
 - [臺北市臨時攤販集中場](https://data.taipei/dataset/detail?id=c013d9ec-a550-46bd-ac60-45f085930706)
+- [臺北市食物供銷按月別](https://data.taipei/dataset/detail?id=925ba4ba-9e3c-4ae9-98fc-95ddfe14ea90)
+- [臺北市食品衛生管理查驗工作](https://data.taipei/dataset/detail?id=c3ae074c-f65f-4f69-bf65-2c00a674e870)
+- [客家美食餐飲小吃名冊](https://data.taipei/dataset/detail?id=d01eb1c0-2097-42d0-ad16-7a164707c28f)
+- [臺北市夜市友善廁所名單](https://data.taipei/dataset/detail?id=7cef6d4e-f69f-47e7-a966-c8b9ccd7685b)
+- [臺北市商業登記報表](https://data.taipei/dataset/detail?id=d32fe131-6965-47e3-9433-7352a2ff2681)
 
 前端不直接呼叫台北市開放資料平台；原始 CSV 會由本機腳本下載與轉換，應用程式讀取 `public/data` 中產生的靜態 JSON。
 
@@ -34,6 +39,10 @@
 - 餐飲衛生分級為評核紀錄模組，非餐館業登記清冊；地址僅供外部地圖搜尋。
 - 食品抽驗紀錄是特定檢驗、樣品與批次的歷史紀錄，不是店家黑名單或目前安全分數。
 - 有機農場聯絡地址未必是對外入口；臨時攤販集中場營業時間為來源記載，非即時狀態。
+- 食物供銷是城市層級交易量與平均價格，不是商店售價；缺漏值與來源回報零值分開保留，零交易量及零價格不表示免費供應。
+- 食品衛生查驗統計描述查驗工作與受查驗案件的不符規定情形，不代表所有食品或個別業者的安全風險；歷年類別與查驗方式可能變動。
+- 商業登記家數合併「住宿及餐飲業」，不是餐廳數或目前營業家數；全市總計與行政區列分開呈現。
+- 客家美食與夜市友善廁所名冊沒有官方座標，僅提供地址地圖搜尋。跨午夜時段、公休日、實際營業及服務狀態須向場所確認，不推算即時開放狀態。
 
 實際營業、服務供應與友善設施，請向店家、現場或官方公告確認。
 
@@ -66,6 +75,15 @@ npm run data:fetch:restaurant-hygiene-grading
 - `public/data/restaurant-hygiene-grading-records/{records,summary}.json`
 
 原始資料位於 `data/raw/`，且不納入 Git。轉換程序會驗證預期欄位、保留來源值，並依適用情況處理 UTF-8-SIG、Big5 與 CP950 編碼。食材登錄產品細節採分塊檔案，初始頁面僅載入摘要與索引檔。
+
+新增五個模組的指令鍵為 `food-supply`、`food-hygiene-statistics`、`hakka-restaurants`、`night-market-toilets`、`food-business-counts`。各模組依序執行下載與轉換：
+
+```sh
+npm run data:fetch:food-supply
+npm run data:convert:food-supply
+```
+
+以其他鍵替換即可更新該模組。原始 CSV 位元組與目錄擷取資料保留於不納入 Git 的 `data/raw/food-expansion/`；轉換後發布 `public/data/food-expansion/<key>.json`，含來源欄位、品質統計、官方來源與下載連結、來源時間類型、擷取時間、輸入 SHA-256 及實際涵蓋期間。資料隨模組開啟才載入，並納入離線快取。支援 `-- --local /path/to/file.csv`；未知來源更新時間不以本地時間替代。食物供銷 CSV 可能比目錄記載的涵蓋期間更新，兩者均保留並顯示。
 
 ## 比對規則
 

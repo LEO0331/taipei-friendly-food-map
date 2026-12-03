@@ -5,7 +5,7 @@ const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const base = process.env.CIVIC_BASE_URL || 'http://127.0.0.1:4173';
 const browser = await chromium.launch({ headless: true });
-const tabs = ['overview', 'traceability', 'commercialDistricts', 'greenStores', 'hygieneGrading', 'failedInspections', 'agriculturalInspections', 'organicFarms', 'supermarkets', 'temporaryVendorMarkets'];
+const tabs = ['overview', 'traceability', 'commercialDistricts', 'greenStores', 'hygieneGrading', 'failedInspections', 'agriculturalInspections', 'organicFarms', 'supermarkets', 'temporaryVendorMarkets', 'foodSupply', 'foodHygieneStatistics', 'foodBusinessCounts', 'hakkaRestaurants', 'nightMarketToilets'];
 async function select(page, id) {
   await page.locator('.civic-launch').click();
   await page.locator(`[data-civic-tab="${id}"]`).click();
@@ -32,7 +32,7 @@ try {
   const offlinePage = await offline.newPage();
   await offlinePage.goto(new URL('manifest.webmanifest', base).href);
   await offlinePage.evaluate(async () => {
-    for (const name of ['taipei-crash-map-v99', 'portfolio-v99', 'unrelated-cache', 'taipei-friendly-food-map-vendor', 'taipei-friendly-food-map-v11', 'taipei-friendly-food-map-v12', 'taipei-friendly-food-map-v13']) {
+    for (const name of ['taipei-crash-map-v99', 'portfolio-v99', 'unrelated-cache', 'taipei-friendly-food-map-vendor', 'taipei-friendly-food-map-v11', 'taipei-friendly-food-map-v12', 'taipei-friendly-food-map-v13', 'taipei-friendly-food-map-v14']) {
       const cache = await caches.open(name);
       await cache.put(new Request(new URL('cache-sentinel', location.href)), new Response(`retained:${name}`));
     }
@@ -59,9 +59,10 @@ try {
   assert.ok(!retained.keys.includes('taipei-friendly-food-map-v11'));
   assert.ok(!retained.keys.includes('taipei-friendly-food-map-v12'));
   assert.ok(!retained.keys.includes('taipei-friendly-food-map-v13'));
+  assert.ok(!retained.keys.includes('taipei-friendly-food-map-v14'));
   for (const item of retained.values) assert.equal(item.body, `retained:${item.name}`);
   console.log(JSON.stringify({ check: 'actual worker preserves foreign cache payloads and removes only own legacy caches', retained, result: 'pass' }));
-  const cached = await offlinePage.evaluate(async () => (await caches.open('taipei-friendly-food-map-v14')).keys().then(keys => keys.map(key => key.url)));
+  const cached = await offlinePage.evaluate(async () => (await caches.open('taipei-friendly-food-map-v15')).keys().then(keys => keys.map(key => key.url)));
   assert.ok(cached.some(url => /FoodTraceabilityModule-.*\.js$/.test(url)));
   assert.ok(cached.some(url => /TemporaryVendorMarketsModule-.*\.js$/.test(url)));
   await offline.setOffline(true);
@@ -69,7 +70,7 @@ try {
   try { await offlinePage.locator('.leaflet-map').waitFor(); }
   catch (error) { console.log(JSON.stringify({ offlineErrors, body: await offlinePage.locator('body').innerText(), cached })); throw error; }
   // These modules' static records were already in the shell cache before splitting.
-  const offlineTabs = ['traceability', 'commercialDistricts', 'greenStores', 'hygieneGrading', 'failedInspections', 'organicFarms', 'temporaryVendorMarkets'];
+  const offlineTabs = ['traceability', 'commercialDistricts', 'greenStores', 'hygieneGrading', 'failedInspections', 'organicFarms', 'temporaryVendorMarkets', 'foodSupply', 'foodHygieneStatistics', 'foodBusinessCounts', 'hakkaRestaurants', 'nightMarketToilets'];
   for (const id of offlineTabs) await select(offlinePage, id);
   await select(offlinePage, 'notes');
   const noticeLink = offlinePage.locator('a[href$="THIRD_PARTY_NOTICES.txt"]');

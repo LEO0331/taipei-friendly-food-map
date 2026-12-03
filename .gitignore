@@ -17,3 +17,4 @@ data/raw/supermarkets/*.csv
 data/raw/temporary-vendor-markets/*.csv
 .playwright-cli
 .omx
+data/raw/food-expansion/

@@ -1,0 +1,1014 @@
+{
+  "key": "night-market-toilets",
+  "titleZh": "夜市友善廁所",
+  "titleEn": "Night-market friendly toilets",
+  "kind": "directory",
+  "descriptionZh": "市場處公布的夜市友善廁所名單。開放時間與公休日照錄來源，跨午夜時段不推算即時開放狀態；使用前請現場確認。來源沒有座標或無障礙設施保證。",
+  "descriptionEn": "Night-market friendly toilet listings from the Markets Administration Office. Published opening hours and rest days are retained, including overnight hours; no live open-status or accessibility guarantee is inferred. Confirm access on site. The source has no coordinates.",
+  "columns": [
+    {
+      "key": "market",
+      "labelZh": "夜市名稱",
+      "labelEn": "Night market"
+    },
+    {
+      "key": "name",
+      "labelZh": "店家名稱",
+      "labelEn": "Location"
+    },
+    {
+      "key": "address",
+      "labelZh": "地址",
+      "labelEn": "Address"
+    },
+    {
+      "key": "opens",
+      "labelZh": "開放時間",
+      "labelEn": "Opens"
+    },
+    {
+      "key": "closes",
+      "labelZh": "結束時間",
+      "labelEn": "Closes"
+    },
+    {
+      "key": "closedDays",
+      "labelZh": "公休日",
+      "labelEn": "Rest days"
+    }
+  ],
+  "records": [
+    {
+      "id": "night-market-toilets_6d7383b998a8d823",
+      "district": "大同區",
+      "values": {
+        "market": "寧夏夜市",
+        "name": "鬍鬚張美食文化館",
+        "address": "臺北市大同區寧夏路54號",
+        "opens": "10:00",
+        "closes": "01:30",
+        "closedDays": "無",
+        "district": "大同區"
+      },
+      "raw": {
+        "編號": "1",
+        "夜市名稱": "寧夏夜市",
+        "店家名稱": "鬍鬚張美食文化館",
+        "地址": "臺北市大同區寧夏路54號 ",
+        "開放時間": "10:00",
+        "結束時間": "01:30",
+        "公休日": "無"
+      }
+    },
+    {
+      "id": "night-market-toilets_9561b99606c7697d",
+      "district": "大同區",
+      "values": {
+        "market": "寧夏夜市",
+        "name": "寧夏夜市觀光協會",
+        "address": "臺北市大同區寧夏路58號2樓",
+        "opens": "17:00",
+        "closes": "22:30",
+        "closedDays": "不定時",
+        "district": "大同區"
+      },
+      "raw": {
+        "編號": "2",
+        "夜市名稱": "寧夏夜市",
+        "店家名稱": "寧夏夜市觀光協會",
+        "地址": "臺北市大同區寧夏路58號2樓",
+        "開放時間": "17:00",
+        "結束時間": "22:30",
+        "公休日": "不定時"
+      }
+    },
+    {
+      "id": "night-market-toilets_fcb4012f8a23f536",
+      "district": "大同區",
+      "values": {
+        "market": "寧夏夜市",
+        "name": "*統一超商(7-11):鑫寧門市",
+        "address": "臺北市大同區民生西路214號",
+        "opens": "00:00",
+        "closes": "23:59",
+        "closedDays": "無",
+        "district": "大同區"
+      },
+      "raw": {
+        "編號": "3",
+        "夜市名稱": "寧夏夜市",
+        "店家名稱": "*統一超商(7-11):鑫寧門市",
+        "地址": "臺北市大同區民生西路214號",
+        "開放時間": "00:00",
+        "結束時間": "23:59",
+        "公休日": "無"
+      }
+    },
+    {
+      "id": "night-market-toilets_fa46bc1216f3980f",
+      "district": "大同區",
+      "values": {
+        "market": "寧夏夜市",
+        "name": "*雙連市場",
+        "address": "臺北市大同區民生西路198號",
+        "opens": "00:00",
+        "closes": "23:59",
+        "closedDays": "無",
+        "district": "大同區"
+      },
+      "raw": {
+        "編號": "4",
+        "夜市名稱": "寧夏夜市",
+        "店家名稱": "*雙連市場",
+        "地址": "臺北市大同區民生西路198號",
+        "開放時間": "00:00",
+        "結束時間": "23:59",
+        "公休日": "無"
+      }
+    },
+    {
+      "id": "night-market-toilets_875860fb2528ad23",
+      "district": "大同區",
+      "values": {
+        "market": "延三夜市",
+        "name": "延三海鮮炭烤",
+        "address": "臺北市大同區延平北路三段32之2號",
+        "opens": "18:00",
+        "closes": "23:59",
+        "closedDays": "不定時",
+        "district": "大同區"
+      },
+      "raw": {
+        "編號": "5",
+        "夜市名稱": "延三夜市",
+        "店家名稱": "延三海鮮炭烤",
+        "地址": "臺北市大同區延平北路三段32之2號 ",
+        "開放時間": "18:00",
+        "結束時間": "23:59",
+        "公休日": "不定時"
+      }
+    },
+    {
+      "id": "night-market-toilets_13497958025594a2",
+      "district": "大同區",
+      "values": {
+        "market": "延三夜市",
+        "name": "延三新營人沙茶牛肉",
+        "address": "臺北市大同區延平北路三段80號",
+        "opens": "18:00",
+        "closes": "23:59",
+        "closedDays": "星期一",
+        "district": "大同區"
+      },
+      "raw": {
+        "編號": "6",
+        "夜市名稱": "延三夜市",
+        "店家名稱": "延三新營人沙茶牛肉",
+        "地址": "臺北市大同區延平北路三段80號",
+        "開放時間": "18:00",
+        "結束時間": "23:59",
+        "公休日": "星期一"
+      }
+    },
+    {
+      "id": "night-market-toilets_18a74a6e9aa671a8",
+      "district": "大同區",
+      "values": {
+        "market": "延三夜市",
+        "name": "三重知高飯",
+        "address": "臺北市大同區延平北路三段29號",
+        "opens": "10:30",
+        "closes": "21:00",
+        "closedDays": "每月二、四週星期五",
+        "district": "大同區"
+      },
+      "raw": {
+        "編號": "7",
+        "夜市名稱": "延三夜市",
+        "店家名稱": "三重知高飯",
+        "地址": "臺北市大同區延平北路三段29號",
+        "開放時間": "10:30",
+        "結束時間": "21:00",
+        "公休日": "每月二、四週星期五"
+      }
+    },
+    {
+      "id": "night-market-toilets_4c6b6a871332fad5",
+      "values": {
+        "market": "大龍夜市",
+        "name": "台南擔仔麵",
+        "address": "台北市大龍街312號",
+        "opens": "18:00",
+        "closes": "23:00",
+        "closedDays": "星期一"
+      },
+      "raw": {
+        "編號": "8",
+        "夜市名稱": "大龍夜市",
+        "店家名稱": "台南擔仔麵",
+        "地址": "台北市大龍街312號",
+        "開放時間": "18:00",
+        "結束時間": "23:00",
+        "公休日": "星期一"
+      }
+    },
+    {
+      "id": "night-market-toilets_d46c9340c7d019db",
+      "district": "松山區",
+      "values": {
+        "market": "饒河街夜市",
+        "name": "萌夾",
+        "address": "臺北市松山區饒河街167號",
+        "opens": "00:00",
+        "closes": "23:59",
+        "closedDays": "無",
+        "district": "松山區"
+      },
+      "raw": {
+        "編號": "9",
+        "夜市名稱": "饒河街夜市",
+        "店家名稱": "萌夾",
+        "地址": "臺北市松山區饒河街167號",
+        "開放時間": "00:00",
+        "結束時間": "23:59",
+        "公休日": "無"
+      }
+    },
+    {
+      "id": "night-market-toilets_84d4d928020a964c",
+      "district": "松山區",
+      "values": {
+        "market": "饒河街夜市",
+        "name": "優品娃娃商行",
+        "address": "臺北市松山區饒河街133號",
+        "opens": "11:00",
+        "closes": "23:59",
+        "closedDays": "星期一",
+        "district": "松山區"
+      },
+      "raw": {
+        "編號": "10",
+        "夜市名稱": "饒河街夜市",
+        "店家名稱": "優品娃娃商行",
+        "地址": "臺北市松山區饒河街133號",
+        "開放時間": "11:00",
+        "結束時間": "23:59",
+        "公休日": "星期一"
+      }
+    },
+    {
+      "id": "night-market-toilets_9c9c7d68191bf994",
+      "district": "松山區",
+      "values": {
+        "market": "饒河街夜市",
+        "name": "*統一超商(7-11):松禾門市",
+        "address": "臺北市松山區塔悠路31號",
+        "opens": "00:00",
+        "closes": "23:59",
+        "closedDays": "無",
+        "district": "松山區"
+      },
+      "raw": {
+        "編號": "11",
+        "夜市名稱": "饒河街夜市",
+        "店家名稱": "*統一超商(7-11):松禾門市",
+        "地址": "臺北市松山區塔悠路31號",
+        "開放時間": "00:00",
+        "結束時間": "23:59",
+        "公休日": "無"
+      }
+    },
+    {
+      "id": "night-market-toilets_05cf584f22d4d29d",
+      "district": "萬華區",
+      "values": {
+        "market": "華西街\r\n夜市",
+        "name": "華西街商圈區協會",
+        "address": "臺北市萬華區華西街28之3號2樓",
+        "opens": "12:00",
+        "closes": "23:59",
+        "closedDays": "無",
+        "district": "萬華區"
+      },
+      "raw": {
+        "編號": "12",
+        "夜市名稱": "華西街\r\n夜市",
+        "店家名稱": "華西街商圈區協會",
+        "地址": "臺北市萬華區華西街28之3號2樓",
+        "開放時間": "12:00",
+        "結束時間": "23:59",
+        "公休日": "無"
+      }
+    },
+    {
+      "id": "night-market-toilets_a548a952b0755111",
+      "district": "萬華區",
+      "values": {
+        "market": "梧州街\r\n夜市",
+        "name": "梧州街臨時攤販集中場自治會",
+        "address": "臺北市萬華區華西街40巷3號",
+        "opens": "16:00",
+        "closes": "23:59",
+        "closedDays": "無",
+        "district": "萬華區"
+      },
+      "raw": {
+        "編號": "13",
+        "夜市名稱": "梧州街\r\n夜市",
+        "店家名稱": "梧州街臨時攤販集中場自治會",
+        "地址": "臺北市萬華區華西街40巷3號",
+        "開放時間": "16:00",
+        "結束時間": "23:59",
+        "公休日": "無"
+      }
+    },
+    {
+      "id": "night-market-toilets_e4e58df977fe8089",
+      "district": "萬華區",
+      "values": {
+        "market": "廣州街\r\n夜市",
+        "name": "廣州街攤販臨時集中場自治會",
+        "address": "臺北市萬華區廣州街253巷25號1樓",
+        "opens": "17:00",
+        "closes": "23:59",
+        "closedDays": "無",
+        "district": "萬華區"
+      },
+      "raw": {
+        "編號": "14",
+        "夜市名稱": "廣州街\r\n夜市",
+        "店家名稱": "廣州街攤販臨時集中場自治會",
+        "地址": "臺北市萬華區廣州街253巷25號1樓",
+        "開放時間": "17:00",
+        "結束時間": "23:59",
+        "公休日": "無"
+      }
+    },
+    {
+      "id": "night-market-toilets_de2bec2506ae82ad",
+      "district": "萬華區",
+      "values": {
+        "market": "廣州街\r\n夜市",
+        "name": "大東牛排館",
+        "address": "臺北市萬華區廣州街220號1樓",
+        "opens": "16:30",
+        "closes": "23:00",
+        "closedDays": "不固定",
+        "district": "萬華區"
+      },
+      "raw": {
+        "編號": "15",
+        "夜市名稱": "廣州街\r\n夜市",
+        "店家名稱": "大東牛排館",
+        "地址": "臺北市萬華區廣州街220號1樓",
+        "開放時間": "16:30",
+        "結束時間": "23:00",
+        "公休日": "不固定"
+      }
+    },
+    {
+      "id": "night-market-toilets_dce01216e2d79217",
+      "district": "萬華區",
+      "values": {
+        "market": "西昌街夜市",
+        "name": "旺寶彩券行",
+        "address": "臺北市萬華區廣州街138號",
+        "opens": "09:00",
+        "closes": "22:00",
+        "closedDays": "無",
+        "district": "萬華區"
+      },
+      "raw": {
+        "編號": "16",
+        "夜市名稱": "西昌街夜市",
+        "店家名稱": "旺寶彩券行",
+        "地址": "臺北市萬華區廣州街138號",
+        "開放時間": "09:00",
+        "結束時間": "22:00",
+        "公休日": "無"
+      }
+    },
+    {
+      "id": "night-market-toilets_74dfaf4401e9194d",
+      "district": "萬華區",
+      "values": {
+        "market": "西昌街夜市",
+        "name": "*龍山寺地下街",
+        "address": "臺北市萬華區西園路一段145號B1",
+        "opens": "11:00",
+        "closes": "21:30",
+        "closedDays": "無",
+        "district": "萬華區"
+      },
+      "raw": {
+        "編號": "17",
+        "夜市名稱": "西昌街夜市",
+        "店家名稱": "*龍山寺地下街",
+        "地址": "臺北市萬華區西園路一段145號B1",
+        "開放時間": "11:00",
+        "結束時間": "21:30",
+        "公休日": "無"
+      }
+    },
+    {
+      "id": "night-market-toilets_5f1e852f395ccda2",
+      "district": "中正區",
+      "values": {
+        "market": "南機場夜市",
+        "name": "臭老闆臭豆腐店",
+        "address": "臺北市中正區中華路二段309巷46號",
+        "opens": "17:00",
+        "closes": "23:00",
+        "closedDays": "星期四",
+        "district": "中正區"
+      },
+      "raw": {
+        "編號": "18",
+        "夜市名稱": "南機場夜市",
+        "店家名稱": "臭老闆臭豆腐店",
+        "地址": "臺北市中正區中華路二段309巷46號",
+        "開放時間": "17:00",
+        "結束時間": "23:00",
+        "公休日": "星期四"
+      }
+    },
+    {
+      "id": "night-market-toilets_19b6c822353d2ec6",
+      "district": "中正區",
+      "values": {
+        "market": "南機場夜市",
+        "name": "口?品麻辣臭豆腐(南機場店)",
+        "address": "臺北市中正區中華路二段309巷22號",
+        "opens": "17:00",
+        "closes": "01:00",
+        "closedDays": "無",
+        "district": "中正區"
+      },
+      "raw": {
+        "編號": "19",
+        "夜市名稱": "南機場夜市",
+        "店家名稱": "口?品麻辣臭豆腐(南機場店)",
+        "地址": "臺北市中正區中華路二段309巷22號",
+        "開放時間": "17:00",
+        "結束時間": "01:00",
+        "公休日": "無"
+      }
+    },
+    {
+      "id": "night-market-toilets_35b1080a3524dce2",
+      "district": "中正區",
+      "values": {
+        "market": "南機場夜市",
+        "name": "南機場臨時攤販集中場\r\n自治會",
+        "address": "臺北市中正區中華路二段313巷30號",
+        "opens": "00:00",
+        "closes": "23:59",
+        "closedDays": "無",
+        "district": "中正區"
+      },
+      "raw": {
+        "編號": "20",
+        "夜市名稱": "南機場夜市",
+        "店家名稱": "南機場臨時攤販集中場\r\n自治會",
+        "地址": "臺北市中正區中華路二段313巷30號",
+        "開放時間": "00:00",
+        "結束時間": "23:59",
+        "公休日": "無"
+      }
+    },
+    {
+      "id": "night-market-toilets_c7909c72493bc6bd",
+      "district": "中正區",
+      "values": {
+        "market": "公館夜市",
+        "name": "*水源市場",
+        "address": "臺北市中正區羅斯福路四段92號",
+        "opens": "07:00",
+        "closes": "20:00",
+        "closedDays": "星期一",
+        "district": "中正區"
+      },
+      "raw": {
+        "編號": "21",
+        "夜市名稱": "公館夜市",
+        "店家名稱": "*水源市場",
+        "地址": "臺北市中正區羅斯福路四段92號",
+        "開放時間": "07:00",
+        "結束時間": "20:00",
+        "公休日": "星期一"
+      }
+    },
+    {
+      "id": "night-market-toilets_ec0c2e7bf5275bb8",
+      "district": "中山區",
+      "values": {
+        "market": "雙城街夜市",
+        "name": "晴光臨時攤販集中場\r\n自治會",
+        "address": "晴光市場內：\r\n臺北市中山區農安街2巷5弄底\r\n臺北市中山區中山北路三段17號內",
+        "opens": "00:00",
+        "closes": "23:59",
+        "closedDays": "無",
+        "district": "中山區"
+      },
+      "raw": {
+        "編號": "22",
+        "夜市名稱": "雙城街夜市",
+        "店家名稱": "晴光臨時攤販集中場\r\n自治會",
+        "地址": "晴光市場內：\r\n臺北市中山區農安街2巷5弄底\r\n臺北市中山區中山北路三段17號內",
+        "開放時間": "00:00",
+        "結束時間": "23:59",
+        "公休日": "無"
+      }
+    },
+    {
+      "id": "night-market-toilets_00bbf65c661e846d",
+      "district": "中山區",
+      "values": {
+        "market": "雙城街夜市",
+        "name": "果實咖啡堂",
+        "address": "臺北市中山區雙城街17巷7號",
+        "opens": "12:00",
+        "closes": "23:00",
+        "closedDays": "無",
+        "district": "中山區"
+      },
+      "raw": {
+        "編號": "23",
+        "夜市名稱": "雙城街夜市",
+        "店家名稱": "果實咖啡堂",
+        "地址": "臺北市中山區雙城街17巷7號",
+        "開放時間": "12:00",
+        "結束時間": "23:00",
+        "公休日": "無"
+      }
+    },
+    {
+      "id": "night-market-toilets_cf2303459a798bc4",
+      "district": "中山區",
+      "values": {
+        "market": "雙城街夜市",
+        "name": "豐味亭小吃店",
+        "address": "臺北市中山區雙城街3巷2號",
+        "opens": "11:30",
+        "closes": "20:30",
+        "closedDays": "星期二",
+        "district": "中山區"
+      },
+      "raw": {
+        "編號": "24",
+        "夜市名稱": "雙城街夜市",
+        "店家名稱": "豐味亭小吃店",
+        "地址": "臺北市中山區雙城街3巷2號",
+        "開放時間": "11:30",
+        "結束時間": "20:30",
+        "公休日": "星期二"
+      }
+    },
+    {
+      "id": "night-market-toilets_dc7b385a0631229a",
+      "district": "中山區",
+      "values": {
+        "market": "雙城街夜市",
+        "name": "*統一超商(7-11):新晴光門市",
+        "address": "臺北山市中山區雙城街30號",
+        "opens": "00:00",
+        "closes": "23:59",
+        "closedDays": "無",
+        "district": "中山區"
+      },
+      "raw": {
+        "編號": "25",
+        "夜市名稱": "雙城街夜市",
+        "店家名稱": "*統一超商(7-11):新晴光門市",
+        "地址": "臺北山市中山區雙城街30號",
+        "開放時間": "00:00",
+        "結束時間": "23:59",
+        "公休日": "無"
+      }
+    },
+    {
+      "id": "night-market-toilets_040b3c60f8a42817",
+      "district": "中山區",
+      "values": {
+        "market": "雙城街夜市",
+        "name": "*晴光臨時攤販集中場",
+        "address": "臺北市中山區雙城街12巷6號旁",
+        "opens": "09:00",
+        "closes": "20:00",
+        "closedDays": "無",
+        "district": "中山區"
+      },
+      "raw": {
+        "編號": "26",
+        "夜市名稱": "雙城街夜市",
+        "店家名稱": "*晴光臨時攤販集中場",
+        "地址": "臺北市中山區雙城街12巷6號旁",
+        "開放時間": "09:00",
+        "結束時間": "20:00",
+        "公休日": "無"
+      }
+    },
+    {
+      "id": "night-market-toilets_1cc41266deb43dde",
+      "district": "中山區",
+      "values": {
+        "market": "遼寧街夜市",
+        "name": "有有1969",
+        "address": "臺北市中山區遼寧街48號1樓",
+        "opens": "10:00",
+        "closes": "22:00",
+        "closedDays": "星期日",
+        "district": "中山區"
+      },
+      "raw": {
+        "編號": "27",
+        "夜市名稱": "遼寧街夜市",
+        "店家名稱": "有有1969",
+        "地址": "臺北市中山區遼寧街48號1樓",
+        "開放時間": "10:00",
+        "結束時間": "22:00",
+        "公休日": "星期日"
+      }
+    },
+    {
+      "id": "night-market-toilets_1dbf677e6dc305dc",
+      "district": "中山區",
+      "values": {
+        "market": "民族東路410巷",
+        "name": "*第二果菜批發市場",
+        "address": "臺北市中山區民族東路336號",
+        "opens": "04:00",
+        "closes": "12:00",
+        "closedDays": "星期一",
+        "district": "中山區"
+      },
+      "raw": {
+        "編號": "28",
+        "夜市名稱": "民族東路410巷",
+        "店家名稱": "*第二果菜批發市場",
+        "地址": "臺北市中山區民族東路336號",
+        "開放時間": "04:00",
+        "結束時間": "12:00",
+        "公休日": "星期一"
+      }
+    },
+    {
+      "id": "night-market-toilets_3dcf8cd5cea9e377",
+      "district": "中山區",
+      "values": {
+        "market": "民族東路411巷",
+        "name": "*民族魚市場",
+        "address": "臺北市中山區民族東路410巷2弄20號",
+        "opens": "08:00",
+        "closes": "23:00",
+        "closedDays": "無",
+        "district": "中山區"
+      },
+      "raw": {
+        "編號": "29",
+        "夜市名稱": "民族東路411巷",
+        "店家名稱": "*民族魚市場",
+        "地址": "臺北市中山區民族東路410巷2弄20號",
+        "開放時間": "08:00",
+        "結束時間": "23:00",
+        "公休日": "無"
+      }
+    },
+    {
+      "id": "night-market-toilets_bddf0d18fa8bbef7",
+      "district": "大安區",
+      "values": {
+        "market": "臨江街夜市",
+        "name": "久祥鞋店",
+        "address": "臺北市大安區臨江街102之2號",
+        "opens": "17:00",
+        "closes": "23:59",
+        "closedDays": "無",
+        "district": "大安區"
+      },
+      "raw": {
+        "編號": "30",
+        "夜市名稱": "臨江街夜市",
+        "店家名稱": "久祥鞋店",
+        "地址": "臺北市大安區臨江街102之2號",
+        "開放時間": "17:00",
+        "結束時間": "23:59",
+        "公休日": "無"
+      }
+    },
+    {
+      "id": "night-market-toilets_2f8720d318e90de4",
+      "district": "大安區",
+      "values": {
+        "market": "臨江街夜市",
+        "name": "七二商行",
+        "address": "臺北市大安區臨江街72號",
+        "opens": "07:00",
+        "closes": "01:00",
+        "closedDays": "無",
+        "district": "大安區"
+      },
+      "raw": {
+        "編號": "31",
+        "夜市名稱": "臨江街夜市",
+        "店家名稱": "七二商行",
+        "地址": "臺北市大安區臨江街72號",
+        "開放時間": "07:00",
+        "結束時間": "01:00",
+        "公休日": "無"
+      }
+    },
+    {
+      "id": "night-market-toilets_464defbc2dc76dc6",
+      "district": "文山區",
+      "values": {
+        "market": "景美夜市",
+        "name": "台灣吉野家股份有限公司景美分公司",
+        "address": "臺北市文山區景文街99號",
+        "opens": "00:00",
+        "closes": "23:59",
+        "closedDays": "無",
+        "district": "文山區"
+      },
+      "raw": {
+        "編號": "32",
+        "夜市名稱": "景美夜市",
+        "店家名稱": "台灣吉野家股份有限公司景美分公司",
+        "地址": "臺北市文山區景文街99號",
+        "開放時間": "00:00",
+        "結束時間": "23:59",
+        "公休日": "無"
+      }
+    },
+    {
+      "id": "night-market-toilets_afffe324a60eb443",
+      "district": "士林區",
+      "values": {
+        "market": "士林夜市",
+        "name": "瑞成棉被店",
+        "address": "臺北市士林區大東路45號",
+        "opens": "11:00",
+        "closes": "23:30",
+        "closedDays": "不定時",
+        "district": "士林區"
+      },
+      "raw": {
+        "編號": "33",
+        "夜市名稱": "士林夜市",
+        "店家名稱": "瑞成棉被店",
+        "地址": "臺北市士林區大東路45號",
+        "開放時間": "11:00",
+        "結束時間": "23:30",
+        "公休日": "不定時"
+      }
+    },
+    {
+      "id": "night-market-toilets_7cd7085af77082b2",
+      "district": "士林區",
+      "values": {
+        "market": "士林夜市",
+        "name": "ISPO+士林旗艦店",
+        "address": "臺北市士林區基河路130號2樓",
+        "opens": "14:00",
+        "closes": "22:00",
+        "closedDays": "無",
+        "district": "士林區"
+      },
+      "raw": {
+        "編號": "34",
+        "夜市名稱": "士林夜市",
+        "店家名稱": "ISPO+士林旗艦店",
+        "地址": "臺北市士林區基河路130號2樓",
+        "開放時間": "14:00",
+        "結束時間": "22:00",
+        "公休日": "無"
+      }
+    },
+    {
+      "id": "night-market-toilets_4a91d4e0052eaaac",
+      "district": "士林區",
+      "values": {
+        "market": "士林夜市",
+        "name": "臺北市農會陽明堆集場",
+        "address": "臺北市士林區大東路15-12號前",
+        "opens": "10:00",
+        "closes": "22:00",
+        "closedDays": "星期一",
+        "district": "士林區"
+      },
+      "raw": {
+        "編號": "35",
+        "夜市名稱": "士林夜市",
+        "店家名稱": "臺北市農會陽明堆集場",
+        "地址": "臺北市士林區大東路15-12號前",
+        "開放時間": "10:00",
+        "結束時間": "22:00",
+        "公休日": "星期一"
+      }
+    },
+    {
+      "id": "night-market-toilets_7abece23d1059686",
+      "district": "士林區",
+      "values": {
+        "market": "士林夜市",
+        "name": "台北市士林夜市商圈聯合會",
+        "address": "臺北市士林區大西路6號1樓",
+        "opens": "17:00",
+        "closes": "23:00",
+        "closedDays": "除夕",
+        "district": "士林區"
+      },
+      "raw": {
+        "編號": "36",
+        "夜市名稱": "士林夜市",
+        "店家名稱": "台北市士林夜市商圈聯合會",
+        "地址": "臺北市士林區大西路6號1樓",
+        "開放時間": "17:00",
+        "結束時間": "23:00",
+        "公休日": "除夕"
+      }
+    },
+    {
+      "id": "night-market-toilets_9f4c7b5f146f1a4f",
+      "district": "士林區",
+      "values": {
+        "market": "士林夜市",
+        "name": "菜鳥營地商行",
+        "address": "台北市士林區大東路55號",
+        "opens": "18:00",
+        "closes": "02:00",
+        "closedDays": "無",
+        "district": "士林區"
+      },
+      "raw": {
+        "編號": "37",
+        "夜市名稱": "士林夜市",
+        "店家名稱": "菜鳥營地商行",
+        "地址": "台北市士林區大東路55號",
+        "開放時間": "18:00",
+        "結束時間": "02:00",
+        "公休日": "無"
+      }
+    },
+    {
+      "id": "night-market-toilets_37e95238f70a6465",
+      "district": "士林區",
+      "values": {
+        "market": "士林夜市",
+        "name": "*士林市場",
+        "address": "臺北市士林區基河路101號",
+        "opens": "00:00",
+        "closes": "23:59",
+        "closedDays": "無",
+        "district": "士林區"
+      },
+      "raw": {
+        "編號": "38",
+        "夜市名稱": "士林夜市",
+        "店家名稱": "*士林市場",
+        "地址": "臺北市士林區基河路101號",
+        "開放時間": "00:00",
+        "結束時間": "23:59",
+        "公休日": "無"
+      }
+    },
+    {
+      "id": "night-market-toilets_0a5bca0d6c369524",
+      "district": "士林區",
+      "values": {
+        "market": "福華廣場",
+        "name": "福華廣場攤販集中場",
+        "address": "臺北市士林區通河街323之1號",
+        "opens": "07:00",
+        "closes": "14:00",
+        "closedDays": "星期一",
+        "district": "士林區"
+      },
+      "raw": {
+        "編號": "39",
+        "夜市名稱": "福華廣場",
+        "店家名稱": "福華廣場攤販集中場",
+        "地址": "臺北市士林區通河街323之1號",
+        "開放時間": "07:00",
+        "結束時間": "14:00",
+        "公休日": "星期一"
+      }
+    },
+    {
+      "id": "night-market-toilets_1e81d4a9aabf820c",
+      "district": "北投區",
+      "values": {
+        "market": "石牌商城",
+        "name": "大嘴巴牛排",
+        "address": "臺北市北投區裕民一路18號",
+        "opens": "11:30",
+        "closes": "23:00",
+        "closedDays": "無",
+        "district": "北投區"
+      },
+      "raw": {
+        "編號": "40",
+        "夜市名稱": "石牌商城",
+        "店家名稱": "大嘴巴牛排",
+        "地址": "臺北市北投區裕民一路18號",
+        "開放時間": "11:30",
+        "結束時間": "23:00",
+        "公休日": "無"
+      }
+    },
+    {
+      "id": "night-market-toilets_152a2c81248317e0",
+      "district": "內湖區",
+      "values": {
+        "market": "麗山",
+        "name": "麗山臨時攤販集中場",
+        "address": "臺北市內湖區內湖路一段737巷50弄6號",
+        "opens": "00:00",
+        "closes": "23:59",
+        "closedDays": "無",
+        "district": "內湖區"
+      },
+      "raw": {
+        "編號": "41",
+        "夜市名稱": "麗山",
+        "店家名稱": "麗山臨時攤販集中場",
+        "地址": "臺北市內湖區內湖路一段737巷50弄6號 ",
+        "開放時間": "00:00",
+        "結束時間": "23:59",
+        "公休日": "無"
+      }
+    },
+    {
+      "id": "night-market-toilets_70eaed0ac52721e4",
+      "district": "大同區",
+      "values": {
+        "market": "慈聖宮廣場",
+        "name": "台北市大稻埕慈聖商圈協會",
+        "address": "臺北市大同區保安街49巷32號後方",
+        "opens": "00:00",
+        "closes": "23:59",
+        "closedDays": "無",
+        "district": "大同區"
+      },
+      "raw": {
+        "編號": "42",
+        "夜市名稱": "慈聖宮廣場",
+        "店家名稱": "台北市大稻埕慈聖商圈協會",
+        "地址": "臺北市大同區保安街49巷32號後方",
+        "開放時間": "00:00",
+        "結束時間": "23:59",
+        "公休日": "無"
+      }
+    },
+    {
+      "id": "night-market-toilets_955c5cbf338da3e8",
+      "district": "萬華區",
+      "values": {
+        "market": "東三水街日市",
+        "name": "新富町文化市場",
+        "address": "臺北市萬華區三水街70號",
+        "opens": "07:00",
+        "closes": "10:00",
+        "closedDays": "星期一",
+        "district": "萬華區"
+      },
+      "raw": {
+        "編號": "43",
+        "夜市名稱": "東三水街日市",
+        "店家名稱": "新富町文化市場",
+        "地址": "臺北市萬華區三水街70號",
+        "開放時間": "07:00",
+        "結束時間": "10:00",
+        "公休日": "星期一"
+      }
+    }
+  ],
+  "provenance": {
+    "sourceUrl": "https://data.taipei/dataset/detail?id=7cef6d4e-f69f-47e7-a966-c8b9ccd7685b",
+    "downloadUrl": "https://data.taipei/api/frontstage/tpeod/dataset/resource.download?rid=b6853903-9201-47a5-a799-561145da41d2",
+    "acquisitionMethod": "official-download",
+    "sourceUpdatedAt": "2026-11-03T14:44:23+08:00",
+    "sourceUpdateKind": "resource",
+    "retrievedAt": "2026-12-03T05:49:36.042Z",
+    "sha256": "d874e37106da09dde559c388e29a0e865495d6a2b34cca8c8ce37d293a4b7c65",
+    "coverageStart": null,
+    "coverageEnd": null,
+    "coverageBasis": "not-applicable",
+    "advertisedCoverageEnd": null
+  },
+  "quality": {
+    "importedRowCount": 43,
+    "malformedNumericCount": 0,
+    "missingValueCount": 0,
+    "duplicateRowCount": 0,
+    "invalidPeriodCount": 0,
+    "inconsistentRowCount": 0,
+    "coverageMismatch": false,
+    "notesZh": [
+      "有 1 筆地址未記載可辨識的行政區；保留於全部與搜尋結果，不依街道推測行政區。"
+    ],
+    "notesEn": [
+      "1 addresses have no explicit recognizable district. They remain in all/search results; districts are not inferred from street names."
+    ]
+  }
+}
